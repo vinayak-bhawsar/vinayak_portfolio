@@ -95,7 +95,7 @@ export default function ContactNote() {
     <section
       id="contact"
       aria-label="Contact Vinayak Bhawsar"
-      className="w-full bg-[#F5F3EE] pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 px-5 sm:px-8 lg:px-12"
+      className="cv-auto w-full bg-[#F5F3EE] pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 px-5 sm:px-8 lg:px-12"
     >
       <div className="max-w-[1140px] mx-auto">
         {/* Top Metadata Corner Bar */}

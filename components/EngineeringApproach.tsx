@@ -16,7 +16,7 @@ export default function EngineeringApproach() {
     <section
       id="approach"
       aria-labelledby="engineering-approach-heading"
-      className="w-full bg-[#F9F8F4] pt-12 pb-14 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-20 px-5 sm:px-8 lg:px-12"
+      className="cv-auto w-full bg-[#F9F8F4] pt-12 pb-14 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-20 px-5 sm:px-8 lg:px-12"
     >
       <div className="max-w-[1140px] mx-auto">
         {/* Centered Editorial Headline */}

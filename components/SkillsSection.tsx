@@ -247,7 +247,7 @@ export default function SkillsSection() {
     <section
       id="skills"
       aria-label="Technical Skills"
-      className="w-full bg-[#F9F8F4] py-12 sm:py-16 lg:py-20 px-5 sm:px-8 lg:px-12"
+      className="cv-auto w-full bg-[#F9F8F4] py-12 sm:py-16 lg:py-20 px-5 sm:px-8 lg:px-12"
     >
       <div className="max-w-[1140px] mx-auto space-y-14 sm:space-y-16 lg:space-y-[72px]">
         {SKILL_GROUPS.map((group) => (

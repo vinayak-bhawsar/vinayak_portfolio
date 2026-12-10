@@ -41,7 +41,7 @@ export default function ProfessionalJourney() {
     <section
       id="experience"
       aria-labelledby="professional-journey-heading"
-      className="w-full bg-[#F9F8F4] py-14 sm:py-18 lg:py-22 px-5 sm:px-8 lg:px-12"
+      className="cv-auto w-full bg-[#F9F8F4] py-14 sm:py-18 lg:py-22 px-5 sm:px-8 lg:px-12"
     >
       <div className="max-w-[1140px] mx-auto">
         {/* Eyebrow + Editorial Heading */}
