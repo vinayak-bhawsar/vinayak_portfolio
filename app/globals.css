@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F9F8F4;
+  --foreground: #111111;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-oswald), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.name-gradient-text {
+  background-image: linear-gradient(
+    90deg,
+    #4F0000 0%,
+    #7A0702 10%,
+    #D81F02 22%,
+    #FF3D00 31%,
+    #A81D00 40%,
+    #600000 48%,
+    #D82902 58%,
+    #FF3E06 67%,
+    #B82500 76%,
+    #6D0705 83%,
+    #A81200 92%,
+    #D81000 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-crimson-bg {
+  background-color: #960C0C;
+  background-image:
+    radial-gradient(ellipse 52% 78% at 84% 52%, rgba(196, 20, 13, 0.55) 0%, rgba(186, 17, 12, 0) 75%),
+    linear-gradient(90deg, #8B090B 0%, #920B0C 28%, #A30E0D 64%, #BA110C 100%);
 }
