@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import {
   LEARNING_ARTICLES,
@@ -26,7 +26,7 @@ export default function LearningsCatalog() {
     >
       <div className="max-w-[1180px] mx-auto">
         {/* Top Editorial Heading (Matches Reference /learnings) */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -53,7 +53,7 @@ export default function LearningsCatalog() {
             Notes and practical engineering guides on full-stack systems, AI &amp;
             RAG architectures, computer vision, and defensive security.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Category Filter Pills */}
         <div
@@ -85,7 +85,7 @@ export default function LearningsCatalog() {
         {/* 3-Column Editorial Learning Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-8 sm:gap-y-10">
           {filteredArticles.map((article, idx) => (
-            <motion.article
+            <m.article
               key={article.slug}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -135,7 +135,7 @@ export default function LearningsCatalog() {
                   </span>
                 </div>
               </Link>
-            </motion.article>
+            </m.article>
           ))}
         </div>
       </div>

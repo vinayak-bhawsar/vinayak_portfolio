@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const COMPANIES = ["FORTINET", "WeStack AI", "Affluence Labs"] as const;
 
@@ -14,7 +14,7 @@ export default function ProfessionalExperience() {
     >
       <div className="max-w-[1160px] mx-auto">
         {/* Centered Eyebrow Title with Horizontal Lines on Both Sides */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
@@ -29,12 +29,12 @@ export default function ProfessionalExperience() {
             PROFESSIONAL EXPERIENCE
           </h2>
           <span className="w-8 sm:w-10 h-px bg-[#C8C4BC]" aria-hidden="true" />
-        </motion.div>
+        </m.div>
 
         {/* Three Company Names as Plain Text in One Clean Row on Desktop */}
         <ul className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-x-8 gap-y-4 sm:gap-x-16 lg:gap-x-24">
           {COMPANIES.map((company, idx) => (
-            <motion.li
+            <m.li
               key={company}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -47,7 +47,7 @@ export default function ProfessionalExperience() {
               className="text-[20px] sm:text-[23px] lg:text-[26px] font-medium tracking-[0.04em] text-[#434342] text-center whitespace-nowrap select-none"
             >
               {company}
-            </motion.li>
+            </m.li>
           ))}
         </ul>
       </div>

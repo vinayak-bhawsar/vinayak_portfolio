@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 export interface ProjectItem {
@@ -65,7 +65,7 @@ export default function ProjectCard({
   );
 
   return (
-    <motion.article
+    <m.article
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
@@ -88,6 +88,6 @@ export default function ProjectCard({
       ) : (
         content
       )}
-    </motion.article>
+    </m.article>
   );
 }

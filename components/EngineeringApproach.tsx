@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const HIGHLIGHTS = [
   "Full-Stack Development",
@@ -16,11 +16,11 @@ export default function EngineeringApproach() {
     <section
       id="approach"
       aria-labelledby="engineering-approach-heading"
-      className="w-full bg-[#F9F8F4] pt-12 pb-14 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-20 px-5 sm:px-8 lg:px-12"
+      className="cv-auto w-full bg-[#F9F8F4] pt-12 pb-14 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-20 px-5 sm:px-8 lg:px-12"
     >
       <div className="max-w-[1140px] mx-auto">
         {/* Centered Editorial Headline */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -36,12 +36,12 @@ export default function EngineeringApproach() {
               business growth.
             </span>
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Desktop 3-Zone Editorial Layout / Tablet & Mobile Stacked */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-8 lg:gap-4">
           {/* Desktop Left Zone: Full-Stack & AI Systems + Crimson Stepped Connector */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -18 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.25 }}
@@ -64,7 +64,7 @@ export default function EngineeringApproach() {
               className="w-[144px] h-[34px] mt-3 overflow-visible"
               aria-hidden="true"
             >
-              <motion.path
+              <m.path
                 d="M 4 4 L 68 4 Q 78 4 78 14 L 78 20 Q 78 30 88 30 L 148 30"
                 fill="none"
                 stroke="#9E0D0B"
@@ -74,7 +74,7 @@ export default function EngineeringApproach() {
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               />
-              <motion.circle
+              <m.circle
                 cx="150"
                 cy="30"
                 r="2.6"
@@ -85,10 +85,10 @@ export default function EngineeringApproach() {
                 transition={{ duration: 0.25, delay: 0.72 }}
               />
             </svg>
-          </motion.div>
+          </m.div>
 
           {/* Center Seated Studio Portrait */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -97,19 +97,19 @@ export default function EngineeringApproach() {
           >
             <div className="relative w-[275px] sm:w-[315px] lg:w-[355px] xl:w-[390px]">
               <Image
-                src="/vinayak-seated.png"
+                src="/vinayak-seated.webp"
                 alt="Vinayak Bhawsar seated in studio"
-                width={1514}
-                height={2048}
+                width={780}
+                height={1055}
                 unoptimized
                 sizes="(max-width: 640px) 275px, (max-width: 1024px) 315px, 390px"
                 className="w-full h-auto object-contain select-none pointer-events-none"
               />
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Desktop Right Zone: Crimson Stepped Connector + Approach */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 18 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.25 }}
@@ -122,7 +122,7 @@ export default function EngineeringApproach() {
               className="w-[148px] h-[34px] mb-3 overflow-visible"
               aria-hidden="true"
             >
-              <motion.circle
+              <m.circle
                 cx="6"
                 cy="4"
                 r="2.6"
@@ -132,7 +132,7 @@ export default function EngineeringApproach() {
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.25, delay: 0.2 }}
               />
-              <motion.path
+              <m.path
                 d="M 8 4 L 68 4 Q 78 4 78 14 L 78 20 Q 78 30 88 30 L 152 30"
                 fill="none"
                 stroke="#9E0D0B"
@@ -152,7 +152,7 @@ export default function EngineeringApproach() {
               RAG-powered AI workflows designed for real-world reliability and
               performance.
             </p>
-          </motion.div>
+          </m.div>
 
           {/* Mobile & Tablet Clean Two-Column / Stacked Callouts */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 lg:hidden mt-2">

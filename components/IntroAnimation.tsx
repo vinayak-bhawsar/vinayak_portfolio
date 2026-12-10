@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   VINAYAK_SCRIPT_PATH,
   VINAYAK_SCRIPT_VIEWBOX,
@@ -56,7 +56,7 @@ export default function IntroAnimation() {
   if (!visible) return null;
 
   return (
-    <motion.div
+    <m.div
       id="vinayak-intro-overlay"
       aria-hidden="true"
       initial={{ opacity: 1 }}
@@ -76,7 +76,7 @@ export default function IntroAnimation() {
       }}
       className="fixed inset-0 z-[9999] w-screen h-[100dvh] bg-[#FAF8F5] flex items-center justify-center px-4 select-none touch-none overflow-hidden"
     >
-      <motion.div
+      <m.div
         initial={{ opacity: 1, y: 0, scale: 1 }}
         animate={
           exiting
@@ -107,7 +107,7 @@ export default function IntroAnimation() {
               >
                 <rect x="0" y="0" width="780" height="198" fill="#000000" />
                 {VINAYAK_STROKE_MASKS.map((stroke) => (
-                  <motion.path
+                  <m.path
                     key={stroke.id}
                     d={stroke.d}
                     fill="none"
@@ -140,7 +140,7 @@ export default function IntroAnimation() {
             mask={reducedMotion ? undefined : `url(#${MASK_ID})`}
           />
         </svg>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { GitHubIcon } from "./TechIcons";
 
@@ -95,11 +95,11 @@ export default function ContactNote() {
     <section
       id="contact"
       aria-label="Contact Vinayak Bhawsar"
-      className="w-full bg-[#F5F3EE] pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 px-5 sm:px-8 lg:px-12"
+      className="cv-auto w-full bg-[#F5F3EE] pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 px-5 sm:px-8 lg:px-12"
     >
       <div className="max-w-[1140px] mx-auto">
         {/* Top Metadata Corner Bar */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
@@ -131,10 +131,10 @@ export default function ContactNote() {
               <ArrowUpRight className="w-3.5 h-3.5 text-[#8E8980]" aria-hidden="true" />
             </a>
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Center Ruled Note Card + Overlapping Interactive Social Tiles */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
@@ -173,7 +173,7 @@ export default function ContactNote() {
           {/* 4 Tilted Overlapping Square Action Tiles */}
           <div className="relative z-10 -mt-8 sm:-mt-10 flex items-center justify-center -space-x-1 sm:-space-x-1.5">
             {SOCIAL_TILES.map((tile) => (
-              <motion.a
+              <m.a
                 key={tile.label}
                 href={tile.href}
                 target={tile.external ? "_blank" : undefined}
@@ -198,10 +198,10 @@ export default function ContactNote() {
                 className="group relative flex items-center justify-center w-[68px] h-[68px] sm:w-[82px] sm:h-[82px] rounded-[11px] bg-[#171717] hover:bg-[#9E0D0B] focus-visible:bg-[#9E0D0B] border-[2.5px] border-white shadow-[0_12px_26px_rgba(0,0,0,0.16)] hover:shadow-[0_16px_32px_rgba(158,13,11,0.28)] transition-colors duration-200 outline-none"
               >
                 {tile.icon}
-              </motion.a>
+              </m.a>
             ))}
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

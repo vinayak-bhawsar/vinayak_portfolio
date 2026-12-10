@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import MotionProvider from "@/components/MotionProvider";
 import SmoothScroll from "@/components/SmoothScroll";
 import IntroAnimation from "@/components/IntroAnimation";
-import VinayakAssistant from "@/components/VinayakAssistant";
+import DeferredAssistant from "@/components/DeferredAssistant";
 import "./globals.css";
 
 const inter = localFont({
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MotionProvider>
           <IntroAnimation />
           {children}
-          <VinayakAssistant />
+          <DeferredAssistant />
         </MotionProvider>
       </body>
     </html>
