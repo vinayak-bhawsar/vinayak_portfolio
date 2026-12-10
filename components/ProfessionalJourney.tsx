@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 interface ExperienceEntry {
   period: string;
@@ -45,7 +45,7 @@ export default function ProfessionalJourney() {
     >
       <div className="max-w-[1140px] mx-auto">
         {/* Eyebrow + Editorial Heading */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -67,12 +67,12 @@ export default function ProfessionalJourney() {
               Journey
             </span>
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Minimal 2-Column Editorial Experience List */}
         <div className="mt-10 sm:mt-12 lg:mt-14 space-y-11 sm:space-y-14 lg:space-y-16">
           {EXPERIENCE_ENTRIES.map((entry, idx) => (
-            <motion.article
+            <m.article
               key={`${entry.organization}-${entry.period}`}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -124,7 +124,7 @@ export default function ProfessionalJourney() {
                   </li>
                 ))}
               </ul>
-            </motion.article>
+            </m.article>
           ))}
         </div>
       </div>

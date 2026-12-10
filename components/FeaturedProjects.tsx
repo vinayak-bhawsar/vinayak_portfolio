@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import ProjectCard from "./ProjectCard";
 import { SHOWCASE_PROJECTS } from "./projectsData";
@@ -18,7 +18,7 @@ export default function FeaturedProjects() {
     >
       <div className="max-w-[1380px] mx-auto">
         {/* Editorial Heading (matches reference WORK / Featured Projects) */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
@@ -41,7 +41,7 @@ export default function FeaturedProjects() {
               Projects
             </span>
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Mobile Horizontal Swipeable Carousel / Tablet 2-Col / Desktop 3-Col Showcase */}
         <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none scroll-smooth [touch-action:pan-x_pan-y] md:[touch-action:auto] scroll-pl-5 sm:scroll-pl-8 -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 pb-2 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -51,7 +51,7 @@ export default function FeaturedProjects() {
         </div>
 
         {/* Centered CTA Button Navigating to Full Projects Page */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
@@ -68,7 +68,7 @@ export default function FeaturedProjects() {
               aria-hidden="true"
             />
           </Link>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

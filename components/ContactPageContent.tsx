@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   ArrowUpRight,
   Calendar,
@@ -152,7 +152,7 @@ export default function ContactPageContent() {
     >
       <div className="max-w-[1160px] mx-auto">
         {/* Editorial Heading Matching Reference /contact */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -179,12 +179,12 @@ export default function ContactPageContent() {
             Book a quick call slot or reach out directly via email, LinkedIn, or
             GitHub.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Main 2-Column Contact Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-[310px_1fr] xl:grid-cols-[330px_1fr] gap-6 lg:gap-8 items-start">
           {/* Left Column: Profile Card + Direct Contact Links */}
-          <motion.aside
+          <m.aside
             aria-label="Vinayak Bhawsar contact details"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -198,7 +198,7 @@ export default function ContactPageContent() {
               <div className="px-5 pb-5 text-center">
                 <div className="relative w-[76px] h-[76px] -mt-[38px] mx-auto rounded-full overflow-hidden border-[3.5px] border-white bg-[#F1EFE9] shadow-xs">
                   <Image
-                    src="/vinayak-avatar.jpg"
+                    src="/vinayak-avatar.webp"
                     alt="Vinayak Bhawsar"
                     width={76}
                     height={76}
@@ -299,10 +299,10 @@ export default function ContactPageContent() {
                 </a>
               ))}
             </div>
-          </motion.aside>
+          </m.aside>
 
           {/* Right Column: Intro Bio + Meeting Selector / Direct Inquiry Box */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
@@ -380,7 +380,7 @@ export default function ContactPageContent() {
 
             {/* Interactive Request / Schedule Form */}
             <AnimatePresence mode="wait">
-              <motion.form
+              <m.form
                 key={selectedMeeting}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -513,9 +513,9 @@ export default function ContactPageContent() {
                     )}
                   </button>
                 </div>
-              </motion.form>
+              </m.form>
             </AnimatePresence>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

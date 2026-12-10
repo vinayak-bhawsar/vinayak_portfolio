@@ -1,4 +1,32 @@
 # https://developers.cloudflare.com/workers/static-assets/headers
 # https://opennext.js.org/cloudflare/caching#static-assets-caching
+
+# Versioned / content-hashed Next.js assets (immutable 1 year)
 /_next/static/*
-  Cache-Control: public,max-age=31536000,immutable
+  Cache-Control: public, max-age=31536000, immutable
+
+/_next/static/media/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Static raster & vector images with replaceable filenames (7d fresh + 30d SWR)
+/projects/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/*.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/*.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/*.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+# Replaceable favicon & CV document (24h fresh + 7d SWR)
+/*.ico
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/Vinayak_Bhawsar_CV.pdf
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

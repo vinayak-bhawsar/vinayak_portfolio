@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import ProjectCard from "./ProjectCard";
 import { ADDITIONAL_BUILDS, SHOWCASE_PROJECTS } from "./projectsData";
@@ -14,7 +14,7 @@ export default function ProjectsCatalog() {
     >
       <div className="max-w-[1380px] mx-auto">
         {/* Top Editorial Header (Matches Reference /projects) */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -40,7 +40,7 @@ export default function ProjectsCatalog() {
           <p className="mt-3 text-[11px] sm:text-[11.5px] font-normal tracking-[0.18em] uppercase text-[#9A958C]">
             10 Projects · 3 Live Sites
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Visual Showcase Projects Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 sm:gap-y-12">
@@ -56,7 +56,7 @@ export default function ProjectsCatalog() {
 
         {/* Additional Builds Section (2-Col Minimal White Cards) */}
         <div className="mt-16 sm:mt-20 lg:mt-24">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
@@ -67,11 +67,11 @@ export default function ProjectsCatalog() {
             <h2 className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#8E8980]">
               Additional Builds
             </h2>
-          </motion.div>
+          </m.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {ADDITIONAL_BUILDS.map((build, idx) => (
-              <motion.a
+              <m.a
                 key={build.id}
                 href={build.href}
                 target="_blank"
@@ -104,7 +104,7 @@ export default function ProjectsCatalog() {
                 <p className="mt-3.5 text-[11.5px] text-[#8E8980]">
                   {build.technologies.join(" · ")}
                 </p>
-              </motion.a>
+              </m.a>
             ))}
           </div>
         </div>

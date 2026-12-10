@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Send, Trash2, X } from "lucide-react";
 
 type TopicKey =
@@ -555,7 +555,7 @@ export default function VinayakAssistant() {
       {/* Floating Chat Panel */}
       <AnimatePresence>
         {isOpen && (
-          <motion.section
+          <m.section
             key="vinayak-ai-panel"
             aria-label="Vinayak's AI assistant"
             initial={{ opacity: 0, y: 18, scale: 0.94 }}
@@ -570,7 +570,7 @@ export default function VinayakAssistant() {
               <div className="flex items-center gap-3 min-w-0">
                 <div className="relative w-10 h-10 shrink-0">
                   <Image
-                    src="/vinayak-avatar.jpg"
+                    src="/vinayak-avatar.webp"
                     alt="Vinayak Bhawsar"
                     width={40}
                     height={40}
@@ -706,12 +706,12 @@ export default function VinayakAssistant() {
                 <Send className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </form>
-          </motion.section>
+          </m.section>
         )}
       </AnimatePresence>
 
       {/* Circular Obsidian Launcher FAB */}
-      <motion.button
+      <m.button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         whileHover={{ scale: 1.05 }}
@@ -739,7 +739,7 @@ export default function VinayakAssistant() {
             <circle cx="14.8" cy="11.8" r="0.8" fill="currentColor" stroke="none" />
           </svg>
         )}
-      </motion.button>
+      </m.button>
     </div>
   );
 }

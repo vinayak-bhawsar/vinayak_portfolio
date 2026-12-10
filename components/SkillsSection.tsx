@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   Css3Icon,
   ExpressJsIcon,
@@ -110,14 +110,35 @@ function MobileSkillScroller({
     ).matches;
     if (prefersReduced) return;
 
+    const mobileQuery = window.matchMedia("(max-width: 639px)");
+    if (!mobileQuery.matches) return;
+
+    let isVisible = false;
     let paused = false;
     let resumeTimer: number | undefined;
     let rafId = 0;
     let lastTime = performance.now();
     let carry = 0;
+    let halfWidth = el.scrollWidth / 2;
+    let currentOffset = el.scrollLeft;
+
+    const startLoop = () => {
+      if (rafId || !isVisible || paused || !mobileQuery.matches) return;
+      lastTime = performance.now();
+      currentOffset = el.scrollLeft;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
 
     const pauseAuto = () => {
       paused = true;
+      stopLoop();
       if (resumeTimer !== undefined) window.clearTimeout(resumeTimer);
     };
 
@@ -125,27 +146,56 @@ function MobileSkillScroller({
       if (resumeTimer !== undefined) window.clearTimeout(resumeTimer);
       resumeTimer = window.setTimeout(() => {
         paused = false;
-        lastTime = performance.now();
+        startLoop();
       }, 1600);
     };
 
     const tick = (now: number) => {
+      rafId = 0;
+      if (!isVisible || paused || !mobileQuery.matches) return;
+
       const dt = Math.min(50, now - lastTime);
       lastTime = now;
 
-      if (!paused && el.scrollWidth > el.clientWidth) {
+      if (halfWidth > 0) {
         carry += (speedPxPerSec * dt) / 1000;
         const step = Math.floor(carry);
         if (step >= 1) {
           carry -= step;
-          const half = el.scrollWidth / 2;
-          const next = el.scrollLeft + step;
-          el.scrollLeft = next >= half ? next - half : next;
+          currentOffset += step;
+          if (currentOffset >= halfWidth) {
+            currentOffset -= halfWidth;
+          }
+          el.scrollLeft = currentOffset;
         }
       }
 
       rafId = window.requestAnimationFrame(tick);
     };
+
+    const resizeObserver = new ResizeObserver(() => {
+      halfWidth = el.scrollWidth / 2;
+    });
+    resizeObserver.observe(el);
+
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry?.isIntersecting ?? false;
+        if (isVisible) {
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { rootMargin: "120px 0px" }
+    );
+    intersectionObserver.observe(el);
+
+    const onMediaChange = () => {
+      if (!mobileQuery.matches) stopLoop();
+      else startLoop();
+    };
+    mobileQuery.addEventListener("change", onMediaChange);
 
     el.addEventListener("touchstart", pauseAuto, { passive: true });
     el.addEventListener("pointerdown", pauseAuto, { passive: true });
@@ -153,10 +203,11 @@ function MobileSkillScroller({
     el.addEventListener("touchcancel", scheduleResume, { passive: true });
     el.addEventListener("pointerup", scheduleResume, { passive: true });
 
-    rafId = window.requestAnimationFrame(tick);
-
     return () => {
-      window.cancelAnimationFrame(rafId);
+      stopLoop();
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      mobileQuery.removeEventListener("change", onMediaChange);
       if (resumeTimer !== undefined) window.clearTimeout(resumeTimer);
       el.removeEventListener("touchstart", pauseAuto);
       el.removeEventListener("pointerdown", pauseAuto);
@@ -202,7 +253,7 @@ export default function SkillsSection() {
         {SKILL_GROUPS.map((group) => (
           <div key={group.title}>
             {/* Minimal Eyebrow Header */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.4 }}
@@ -213,7 +264,7 @@ export default function SkillsSection() {
               <h2 className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#8E8980]">
                 {group.title}
               </h2>
-            </motion.div>
+            </m.div>
 
             {/* Mobile: Gentle Auto-Gliding + User-Swipeable Row */}
             <MobileSkillScroller
@@ -222,7 +273,7 @@ export default function SkillsSection() {
             />
 
             {/* Tablet 4-Col / Desktop 8-Col Grid */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -232,7 +283,7 @@ export default function SkillsSection() {
               {group.items.map((item) => (
                 <SkillBadge key={item.name} item={item} />
               ))}
-            </motion.div>
+            </m.div>
           </div>
         ))}
       </div>

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   BookOpen,
   Briefcase,
@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 
-const MotionLink = motion.create(Link);
+const MotionLink = m.create(Link);
 
 const NAV_LINKS = [
   { label: "Home", href: "/", Icon: HomeIcon },
@@ -129,7 +129,7 @@ export default function Header({ showBanner = true }: { showBanner?: boolean }) 
           {/* Mobile Centered Compact Hamburger Notch */}
           <AnimatePresence initial={false}>
             {!mobileOpen && (
-              <motion.button
+              <m.button
                 key="mobile-notch-trigger"
                 type="button"
                 onClick={() => setMobileOpen(true)}
@@ -158,7 +158,7 @@ export default function Header({ showBanner = true }: { showBanner?: boolean }) 
                   }}
                 />
                 <Menu className="w-5 h-5 text-white" aria-hidden="true" />
-              </motion.button>
+              </m.button>
             )}
           </AnimatePresence>
         </div>
@@ -169,7 +169,7 @@ export default function Header({ showBanner = true }: { showBanner?: boolean }) 
         {mobileOpen && (
           <>
             {/* Subtle Dark Backdrop */}
-            <motion.div
+            <m.div
               key="mobile-nav-backdrop"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -182,7 +182,7 @@ export default function Header({ showBanner = true }: { showBanner?: boolean }) 
 
             {/* Expanded Rounded Black Navigation Panel */}
             <div className="md:hidden fixed top-[4px] left-0 right-0 z-50 flex justify-center px-5 pointer-events-none">
-              <motion.div
+              <m.div
                 key="mobile-nav-panel"
                 role="dialog"
                 aria-modal="true"
@@ -266,7 +266,7 @@ export default function Header({ showBanner = true }: { showBanner?: boolean }) 
                 </nav>
 
                 {/* Full-Width Download Resume CTA */}
-                <motion.a
+                <m.a
                   href="/Vinayak_Bhawsar_CV.pdf"
                   download="Vinayak_Bhawsar_CV.pdf"
                   onClick={() => setMobileOpen(false)}
@@ -282,8 +282,8 @@ export default function Header({ showBanner = true }: { showBanner?: boolean }) 
                 >
                   <Download className="w-[18px] h-[18px] stroke-[2]" aria-hidden="true" />
                   <span>Download Resume</span>
-                </motion.a>
-              </motion.div>
+                </m.a>
+              </m.div>
             </div>
           </>
         )}
@@ -293,22 +293,22 @@ export default function Header({ showBanner = true }: { showBanner?: boolean }) 
       {showBanner && (
         <header className="relative z-10 w-full bg-[#F9F8F4] pt-[78px] pb-8 sm:pt-[108px] sm:pb-12 lg:pt-[116px] lg:pb-16 px-4 sm:px-8">
           <div className="max-w-[1380px] mx-auto flex flex-col items-center text-center">
-            <motion.h1
+            <m.h1
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="font-display font-bold uppercase tracking-[-0.01em] leading-[0.9] text-[clamp(2.55rem,11.4vw,9.5rem)] name-gradient-text whitespace-nowrap select-none"
             >
               VINAYAK BHAWSAR
-            </motion.h1>
-            <motion.p
+            </m.h1>
+            <m.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="mt-3 sm:mt-4 lg:mt-5 text-[16px] sm:text-[19px] lg:text-[22px] font-normal text-[#403C39] leading-[1.35] tracking-[-0.01em] max-w-[300px] sm:max-w-none"
             >
               Building Full-Stack Applications &amp; AI Solutions
-            </motion.p>
+            </m.p>
           </div>
         </header>
       )}

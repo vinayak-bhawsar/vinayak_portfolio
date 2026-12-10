@@ -118,7 +118,7 @@ export function RagChatbotVisual() {
           }}
         >
           <Image
-            src="/projects/rag-woman.png"
+            src="/projects/rag-woman.webp"
             alt="AI Chatbot user portrait"
             fill
             unoptimized
@@ -179,7 +179,7 @@ export function LumaCareVisual() {
   return (
     <div className="relative w-full h-full bg-[#3A0813]">
       <Image
-        src="/projects/lumacare-hd.png"
+        src="/projects/lumacare-hd.webp"
         alt="LumaCare skincare e-commerce storefront homepage preview"
         fill
         unoptimized
@@ -288,7 +288,7 @@ export function GrainVisionVisual() {
         {/* Right Grain Sample Plate + Crisp Vector Callout Overlays */}
         <div className="relative h-full w-full overflow-hidden">
           <Image
-            src="/projects/kisanscan-plate.png"
+            src="/projects/kisanscan-plate.webp"
             alt="Pulse and grain sample plate prepared for computer vision inspection"
             fill
             unoptimized
@@ -351,7 +351,7 @@ export function BookstoreVisual() {
       aria-label="Bookstore Management web application homepage preview"
     >
       <Image
-        src="/projects/bookstore-real.jpg"
+        src="/projects/bookstore-real.webp"
         alt="Bookstore Management web application homepage interface"
         fill
         unoptimized
@@ -370,7 +370,7 @@ export function InterviewPlatformVisual() {
       aria-label="HireFlow AI Interview and Hiring Platform homepage preview"
     >
       <Image
-        src="/projects/hireflow-real.png"
+        src="/projects/hireflow-real.webp"
         alt="HireFlow AI-Powered Hiring Platform homepage interface"
         fill
         unoptimized

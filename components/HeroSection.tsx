@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HexagonTile, TECH_STACK } from "./TechIcons";
 
@@ -43,7 +43,7 @@ function TechHoneycomb() {
           }`}
         >
           {rowItems.map((tech, colIndex) => (
-            <motion.div
+            <m.div
               key={tech.name}
               initial={{ opacity: 0, scale: 0.9, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -55,7 +55,7 @@ function TechHoneycomb() {
               className="w-[72px] h-[83px] min-[390px]:w-[82px] min-[390px]:h-[94px] sm:w-[88px] sm:h-[101px] xl:w-[94px] xl:h-[108px] [&>div]:w-full [&>div]:h-full"
             >
               <HexagonTile name={tech.name} icon={tech.icon} />
-            </motion.div>
+            </m.div>
           ))}
         </div>
       ))}
@@ -74,7 +74,7 @@ export default function HeroSection() {
       <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 sm:pt-14 lg:pt-0 pb-0">
         <div className="grid grid-cols-1 md:grid-cols-[1.08fr_0.92fr] lg:grid-cols-[1.02fr_1fr_0.98fr] items-end gap-6 md:gap-4 lg:gap-2 lg:min-h-[450px] xl:min-h-[476px]">
           {/* Left Column: Role, Descriptions, CTAs (+ Stats on Tablet/Desktop) */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
@@ -136,21 +136,16 @@ export default function HeroSection() {
             <div className="hidden md:flex lg:hidden mt-8 justify-start pr-2">
               <TechHoneycomb />
             </div>
-          </motion.div>
+          </m.div>
 
-          {/* Center Column: Developer Portrait */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 order-2 flex items-end justify-center self-end pt-2 md:pt-0"
-          >
+          {/* Center Column: Developer Portrait (LCP — painted immediately without opacity=0 delay) */}
+          <div className="relative z-10 order-2 flex items-end justify-center self-end pt-2 md:pt-0">
             <div className="relative w-[300px] min-[390px]:w-[330px] sm:w-[360px] md:w-auto md:h-[445px] md:-mt-8 lg:h-[478px] lg:-mt-[30px] xl:h-[508px] xl:-mt-[34px] flex items-end justify-center">
               <Image
-                src="/vinayak-portrait-v3.png"
+                src="/vinayak-portrait-v3.webp"
                 alt="Vinayak Bhawsar - Full-Stack Developer"
-                width={954}
-                height={844}
+                width={880}
+                height={779}
                 unoptimized
                 preload
                 fetchPriority="high"
@@ -158,7 +153,7 @@ export default function HeroSection() {
                 className="w-full md:w-auto md:h-full max-w-none object-contain object-bottom block select-none pointer-events-none"
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* Desktop Right Column: 3x3 Technology Hexagon Grid */}
           <div className="relative z-20 hidden lg:flex lg:order-3 items-center justify-end self-center py-0 pr-2">
@@ -175,7 +170,7 @@ export default function HeroSection() {
       >
         <div className="max-w-[460px] mx-auto flex flex-col gap-4">
           {STATS.map((stat, idx) => (
-            <motion.div
+            <m.div
               key={stat.label}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -193,7 +188,7 @@ export default function HeroSection() {
               <span className="mt-3 text-[13.5px] font-normal text-[#6D6A65] leading-snug">
                 {stat.label}
               </span>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
