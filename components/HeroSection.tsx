@@ -144,8 +144,8 @@ export default function HeroSection() {
               <Image
                 src="/vinayak-portrait-v3.webp"
                 alt="Vinayak Bhawsar - Full-Stack Developer"
-                width={880}
-                height={779}
+                width={954}
+                height={844}
                 unoptimized
                 preload
                 fetchPriority="high"

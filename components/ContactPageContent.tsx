@@ -198,7 +198,7 @@ export default function ContactPageContent() {
               <div className="px-5 pb-5 text-center">
                 <div className="relative w-[76px] h-[76px] -mt-[38px] mx-auto rounded-full overflow-hidden border-[3.5px] border-white bg-[#F1EFE9] shadow-xs">
                   <Image
-                    src="/vinayak-avatar.webp"
+                    src="/vinayak-avatar.jpg"
                     alt="Vinayak Bhawsar"
                     width={76}
                     height={76}
