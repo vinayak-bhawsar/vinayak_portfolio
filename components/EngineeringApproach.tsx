@@ -99,8 +99,8 @@ export default function EngineeringApproach() {
               <Image
                 src="/vinayak-seated.webp"
                 alt="Vinayak Bhawsar seated in studio"
-                width={780}
-                height={1055}
+                width={1514}
+                height={2048}
                 unoptimized
                 sizes="(max-width: 640px) 275px, (max-width: 1024px) 315px, 390px"
                 className="w-full h-auto object-contain select-none pointer-events-none"

@@ -77,7 +77,7 @@ export default async function LearningDetailPage({
                 <div className="mt-5 pb-6 border-b border-[#E6E3DC] flex items-center gap-3">
                   <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#E5E2DA] bg-[#F1EFE9] shrink-0">
                     <Image
-                      src="/vinayak-avatar.webp"
+                      src="/vinayak-avatar.jpg"
                       alt="Vinayak Bhawsar"
                       width={40}
                       height={40}

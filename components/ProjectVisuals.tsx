@@ -351,7 +351,7 @@ export function BookstoreVisual() {
       aria-label="Bookstore Management web application homepage preview"
     >
       <Image
-        src="/projects/bookstore-real.webp"
+        src="/projects/bookstore-real.jpg"
         alt="Bookstore Management web application homepage interface"
         fill
         unoptimized

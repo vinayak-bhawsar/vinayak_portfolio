@@ -570,7 +570,7 @@ export default function VinayakAssistant() {
               <div className="flex items-center gap-3 min-w-0">
                 <div className="relative w-10 h-10 shrink-0">
                   <Image
-                    src="/vinayak-avatar.webp"
+                    src="/vinayak-avatar.jpg"
                     alt="Vinayak Bhawsar"
                     width={40}
                     height={40}
