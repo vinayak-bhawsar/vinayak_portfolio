@@ -101,6 +101,7 @@ export default function Header({ showBanner = true }: { showBanner?: boolean }) 
                   <li key={item.label}>
                     <Link
                       href={item.href}
+                      prefetch={false}
                       onClick={() => handleLinkClick(item.label)}
                       className={`text-[13.5px] transition-colors whitespace-nowrap ${isActive
                         ? "text-white font-medium"
@@ -241,6 +242,7 @@ export default function Header({ showBanner = true }: { showBanner?: boolean }) 
                       <MotionLink
                         key={item.label}
                         href={item.href}
+                        prefetch={false}
                         onClick={() => handleLinkClick(item.label)}
                         initial={{ opacity: 0, y: -6 }}
                         animate={{ opacity: 1, y: 0 }}

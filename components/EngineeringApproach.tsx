@@ -102,6 +102,7 @@ export default function EngineeringApproach() {
                 width={1514}
                 height={2048}
                 unoptimized
+                fetchPriority="low"
                 sizes="(max-width: 640px) 275px, (max-width: 1024px) 315px, 390px"
                 className="w-full h-auto object-contain select-none pointer-events-none"
               />

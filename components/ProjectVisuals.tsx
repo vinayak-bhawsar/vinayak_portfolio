@@ -122,6 +122,7 @@ export function RagChatbotVisual() {
             alt="AI Chatbot user portrait"
             fill
             unoptimized
+            fetchPriority="low"
             sizes="(max-width: 768px) 60vw, 22vw"
             className="object-contain object-bottom"
           />
@@ -183,6 +184,7 @@ export function LumaCareVisual() {
         alt="LumaCare skincare e-commerce storefront homepage preview"
         fill
         unoptimized
+        fetchPriority="low"
         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
         className="object-cover object-top"
       />
@@ -292,6 +294,7 @@ export function GrainVisionVisual() {
             alt="Pulse and grain sample plate prepared for computer vision inspection"
             fill
             unoptimized
+            fetchPriority="low"
             sizes="(max-width: 768px) 55vw, 24vw"
             className="object-cover object-center"
           />
@@ -355,6 +358,7 @@ export function BookstoreVisual() {
         alt="Bookstore Management web application homepage interface"
         fill
         unoptimized
+        fetchPriority="low"
         sizes="(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 31vw"
         className="object-cover object-center"
       />
@@ -374,6 +378,7 @@ export function InterviewPlatformVisual() {
         alt="HireFlow AI-Powered Hiring Platform homepage interface"
         fill
         unoptimized
+        fetchPriority="low"
         sizes="(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 31vw"
         className="object-cover object-center"
       />

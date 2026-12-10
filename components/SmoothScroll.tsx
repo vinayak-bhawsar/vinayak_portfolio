@@ -16,6 +16,9 @@ export default function SmoothScroll() {
     );
     if (prefersReducedMotion.matches) return;
 
+    // Preserve pure native hardware touch scrolling on phones & tablets
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
     const lenis = new Lenis({
       lerp: 0.085,
       smoothWheel: true,

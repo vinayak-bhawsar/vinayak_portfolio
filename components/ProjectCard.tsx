@@ -66,7 +66,7 @@ export default function ProjectCard({
 
   return (
     <m.article
-      initial={{ opacity: 0, y: 16 }}
+      initial={fullWidthOnMobile ? { opacity: 0, y: 16 } : { opacity: 0 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{

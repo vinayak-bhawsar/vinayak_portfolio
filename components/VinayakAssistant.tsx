@@ -476,8 +476,12 @@ function AssistantBubbleContent({
   }
 }
 
-export default function VinayakAssistant() {
-  const [isOpen, setIsOpen] = useState(false);
+export default function VinayakAssistant({
+  defaultOpen = false,
+}: {
+  defaultOpen?: boolean;
+} = {}) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
