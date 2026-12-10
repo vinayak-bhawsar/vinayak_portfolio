@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BookOpen,
@@ -12,16 +14,26 @@ import {
   X,
 } from "lucide-react";
 
+const MotionLink = motion.create(Link);
+
 const NAV_LINKS = [
-  { label: "Home", href: "#home", Icon: HomeIcon },
-  { label: "Projects", href: "#projects", Icon: Briefcase },
-  { label: "Learnings", href: "#learnings", Icon: BookOpen },
-  { label: "Contact", href: "#contact", Icon: Mail },
+  { label: "Home", href: "/", Icon: HomeIcon },
+  { label: "Projects", href: "/projects", Icon: Briefcase },
+  { label: "Learnings", href: "/learnings", Icon: BookOpen },
+  { label: "Contact", href: "/contact", Icon: Mail },
 ];
 
-export default function Header() {
+export default function Header({ showBanner = true }: { showBanner?: boolean }) {
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeLabel, setActiveLabel] = useState("Home");
+  const currentActive = pathname.startsWith("/projects")
+    ? "Projects"
+    : pathname.startsWith("/learnings")
+      ? "Learnings"
+      : pathname.startsWith("/contact")
+        ? "Contact"
+        : activeLabel;
 
   // Lock background scrolling and allow Escape key to close the mobile overlay
   useEffect(() => {
@@ -53,8 +65,8 @@ export default function Header() {
     <>
       {/* Fixed Full-Width Top Bar + Centered Dynamic Island Nav */}
       <div className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
-        {/* Continuous thin top obsidian hairline matching reference */}
-        <div className="w-full h-[2px] bg-[#0D0D0D] pointer-events-auto" />
+        {/* Continuous top obsidian strip matching reference */}
+        <div className="w-full h-[4px] md:h-[5px] bg-[#0D0D0D] pointer-events-auto" />
 
         <div className="flex justify-center">
           {/* Desktop & Tablet Centered Dynamic Island Tab */}
@@ -84,20 +96,19 @@ export default function Header() {
 
             <ul className="flex items-center gap-6 lg:gap-7">
               {NAV_LINKS.map((item) => {
-                const isActive = activeLabel === item.label;
+                const isActive = currentActive === item.label;
                 return (
                   <li key={item.label}>
-                    <a
+                    <Link
                       href={item.href}
-                      onClick={() => setActiveLabel(item.label)}
-                      className={`text-[13.5px] transition-colors whitespace-nowrap ${
-                        isActive
-                          ? "text-white font-medium"
-                          : "text-[#A3A3A3] hover:text-white font-normal"
-                      }`}
+                      onClick={() => handleLinkClick(item.label)}
+                      className={`text-[13.5px] transition-colors whitespace-nowrap ${isActive
+                        ? "text-white font-medium"
+                        : "text-[#A3A3A3] hover:text-white font-normal"
+                        }`}
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 );
               })}
@@ -106,7 +117,8 @@ export default function Header() {
             <span className="h-4 w-px bg-white/15" aria-hidden="true" />
 
             <a
-              href="#contact"
+              href="/Vinayak_Bhawsar_CV.pdf"
+              download="Vinayak_Bhawsar_CV.pdf"
               className="bg-white text-[#111111] hover:bg-neutral-100 rounded-full px-4 py-1.5 text-[13px] font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shadow-xs"
             >
               <Download className="w-3.5 h-3.5 stroke-[2.1]" aria-hidden="true" />
@@ -169,7 +181,7 @@ export default function Header() {
             />
 
             {/* Expanded Rounded Black Navigation Panel */}
-            <div className="md:hidden fixed top-[2px] left-0 right-0 z-50 flex justify-center px-5 pointer-events-none">
+            <div className="md:hidden fixed top-[4px] left-0 right-0 z-50 flex justify-center px-5 pointer-events-none">
               <motion.div
                 key="mobile-nav-panel"
                 role="dialog"
@@ -223,10 +235,10 @@ export default function Header() {
                 {/* Vertical Navigation Links with Icons */}
                 <nav className="flex flex-col gap-1.5">
                   {NAV_LINKS.map((item, idx) => {
-                    const isActive = activeLabel === item.label;
+                    const isActive = currentActive === item.label;
                     const IconComponent = item.Icon;
                     return (
-                      <motion.a
+                      <MotionLink
                         key={item.label}
                         href={item.href}
                         onClick={() => handleLinkClick(item.label)}
@@ -238,25 +250,25 @@ export default function Header() {
                           delay: 0.05 + idx * 0.035,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className={`flex items-center gap-3.5 px-4 py-3 rounded-2xl text-[15px] transition-colors ${
-                          isActive
-                            ? "bg-[#242424] text-white font-semibold"
-                            : "text-[#E4E4E7] hover:text-white hover:bg-white/[0.06] font-medium"
-                        }`}
+                        className={`flex items-center gap-3.5 px-4 py-3 rounded-2xl text-[15px] transition-colors ${isActive
+                          ? "bg-[#242424] text-white font-semibold"
+                          : "text-[#E4E4E7] hover:text-white hover:bg-white/[0.06] font-medium"
+                          }`}
                       >
                         <IconComponent
                           className="w-[18px] h-[18px] stroke-[1.8] shrink-0"
                           aria-hidden="true"
                         />
                         <span>{item.label}</span>
-                      </motion.a>
+                      </MotionLink>
                     );
                   })}
                 </nav>
 
                 {/* Full-Width Download Resume CTA */}
                 <motion.a
-                  href="#contact"
+                  href="/Vinayak_Bhawsar_CV.pdf"
+                  download="Vinayak_Bhawsar_CV.pdf"
                   onClick={() => setMobileOpen(false)}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -278,16 +290,28 @@ export default function Header() {
       </AnimatePresence>
 
       {/* Header Name & Tagline Banner */}
-      <header className="relative z-10 w-full bg-[#F9F8F4] pt-[78px] pb-8 sm:pt-[108px] sm:pb-12 lg:pt-[116px] lg:pb-16 px-4 sm:px-8">
-        <div className="max-w-[1380px] mx-auto flex flex-col items-center text-center">
-          <h1 className="font-display font-bold uppercase tracking-[-0.01em] leading-[0.9] text-[clamp(2.55rem,11.4vw,9.5rem)] name-gradient-text whitespace-nowrap select-none">
-            VINAYAK BHAWSAR
-          </h1>
-          <p className="mt-3 sm:mt-4 lg:mt-5 text-[16px] sm:text-[19px] lg:text-[22px] font-normal text-[#403C39] leading-[1.35] tracking-[-0.01em] max-w-[300px] sm:max-w-none">
-            Building Full-Stack Applications &amp; AI Solutions
-          </p>
-        </div>
-      </header>
+      {showBanner && (
+        <header className="relative z-10 w-full bg-[#F9F8F4] pt-[78px] pb-8 sm:pt-[108px] sm:pb-12 lg:pt-[116px] lg:pb-16 px-4 sm:px-8">
+          <div className="max-w-[1380px] mx-auto flex flex-col items-center text-center">
+            <motion.h1
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display font-bold uppercase tracking-[-0.01em] leading-[0.9] text-[clamp(2.55rem,11.4vw,9.5rem)] name-gradient-text whitespace-nowrap select-none"
+            >
+              VINAYAK BHAWSAR
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-3 sm:mt-4 lg:mt-5 text-[16px] sm:text-[19px] lg:text-[22px] font-normal text-[#403C39] leading-[1.35] tracking-[-0.01em] max-w-[300px] sm:max-w-none"
+            >
+              Building Full-Stack Applications &amp; AI Solutions
+            </motion.p>
+          </div>
+        </header>
+      )}
     </>
   );
 }
