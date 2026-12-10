@@ -170,7 +170,7 @@ function MobileSkillScroller({
     <div className="relative sm:hidden">
       <div
         ref={scrollerRef}
-        className="flex flex-nowrap items-start gap-7 overflow-x-auto touch-pan-x overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex flex-nowrap items-start gap-7 overflow-x-auto [touch-action:pan-x_pan-y] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {[...items, ...items].map((item, idx) => (
           <div

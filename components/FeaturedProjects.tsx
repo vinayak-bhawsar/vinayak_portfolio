@@ -44,7 +44,7 @@ export default function FeaturedProjects() {
         </motion.div>
 
         {/* Mobile Horizontal Swipeable Carousel / Tablet 2-Col / Desktop 3-Col Showcase */}
-        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none scroll-smooth touch-pan-x overscroll-x-contain scroll-pl-5 sm:scroll-pl-8 -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 pb-2 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none scroll-smooth [touch-action:pan-x_pan-y] md:[touch-action:auto] scroll-pl-5 sm:scroll-pl-8 -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 pb-2 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {FEATURED_PROJECTS.map((project, idx) => (
             <ProjectCard key={project.id} project={project} orderIndex={idx} />
           ))}

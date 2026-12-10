@@ -19,14 +19,9 @@ export default function SmoothScroll() {
     const lenis = new Lenis({
       lerp: 0.085,
       smoothWheel: true,
-      syncTouch: true,
-      syncTouchLerp: 0.085,
-      touchInertiaExponent: 1.55,
+      syncTouch: false,
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.2,
       gestureOrientation: "vertical",
-      allowNestedScroll: true,
-      autoToggle: true,
       anchors: {
         offset: -72,
       },
