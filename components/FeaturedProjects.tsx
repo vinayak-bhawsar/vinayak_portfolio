@@ -44,7 +44,10 @@ export default function FeaturedProjects() {
         </m.div>
 
         {/* Mobile Horizontal Swipeable Carousel / Tablet 2-Col / Desktop 3-Col Showcase */}
-        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none scroll-smooth [touch-action:pan-x_pan-y] md:[touch-action:auto] scroll-pl-5 sm:scroll-pl-8 -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 pb-2 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div
+          data-project-carousel
+          className="flex items-start md:grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-proximity md:snap-none [touch-action:pan-x_pan-y] md:[touch-action:auto] overscroll-y-auto scroll-pl-5 sm:scroll-pl-8 -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 pt-1 pb-4 md:py-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {FEATURED_PROJECTS.map((project, idx) => (
             <ProjectCard key={project.id} project={project} orderIndex={idx} />
           ))}
@@ -60,6 +63,7 @@ export default function FeaturedProjects() {
         >
           <Link
             href="/projects"
+            prefetch={false}
             className="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#9C0D0C] hover:bg-[#870A0A] text-white text-[14px] sm:text-[14.5px] font-medium shadow-[0_10px_24px_-6px_rgba(156,13,12,0.32)] hover:shadow-[0_14px_28px_-6px_rgba(156,13,12,0.4)] hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#9C0D0C]"
           >
             <span>View All Projects</span>

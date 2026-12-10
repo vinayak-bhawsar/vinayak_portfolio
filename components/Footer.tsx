@@ -28,6 +28,7 @@ export default function Footer() {
                 ) : (
                   <Link
                     href={link.href}
+                    prefetch={false}
                     className="text-[12px] sm:text-[12.5px] font-normal text-[#78746E] hover:text-[#141414] transition-colors duration-200 whitespace-nowrap"
                   >
                     {link.label}
