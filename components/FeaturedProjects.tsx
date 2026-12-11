@@ -25,10 +25,15 @@ export default function FeaturedProjects() {
           transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
           className="mb-7 sm:mb-8 lg:mb-9"
         >
-          <div className="flex items-center gap-3">
-            <span className="w-6 h-px bg-[#D5D0C5]" aria-hidden="true" />
-            <span className="text-[11px] font-medium tracking-[0.24em] text-[#78746E] uppercase">
-              Work
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#D5D0C5]" aria-hidden="true" />
+              <span className="text-[11px] font-medium tracking-[0.24em] text-[#78746E] uppercase">
+                Work
+              </span>
+            </div>
+            <span className="md:hidden text-[11px] font-medium tracking-[0.16em] text-[#8E8980] uppercase">
+              Swipe →
             </span>
           </div>
 
@@ -43,10 +48,10 @@ export default function FeaturedProjects() {
           </h2>
         </m.div>
 
-        {/* Mobile Horizontal Swipeable Carousel / Tablet 2-Col / Desktop 3-Col Showcase */}
+        {/* Mobile Horizontal Swipeable Carousel (with next-card peek) / Tablet 2-Col / Desktop 3-Col Showcase */}
         <div
           data-project-carousel
-          className="flex items-start md:grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-proximity md:snap-none [touch-action:pan-x_pan-y] md:[touch-action:auto] overscroll-y-auto scroll-pl-5 sm:scroll-pl-8 -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 pt-1 pb-4 md:py-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex items-start md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-7 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-proximity md:snap-none [touch-action:pan-x_pan-y] md:[touch-action:auto] overscroll-y-auto scroll-pl-5 sm:scroll-pl-8 -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 pt-1 pb-4 md:py-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {FEATURED_PROJECTS.map((project, idx) => (
             <ProjectCard key={project.id} project={project} orderIndex={idx} />

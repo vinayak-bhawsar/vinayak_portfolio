@@ -1,9 +1,11 @@
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import MotionProvider from "@/components/MotionProvider";
 import SmoothScroll from "@/components/SmoothScroll";
 import IntroAnimation from "@/components/IntroAnimation";
 import DeferredAssistant from "@/components/DeferredAssistant";
+import RouteTransitionLoader from "@/components/RouteTransitionLoader";
 import "./globals.css";
 
 const inter = localFont({
@@ -50,6 +52,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll />
         <MotionProvider>
           <IntroAnimation />
+          <Suspense fallback={null}>
+            <RouteTransitionLoader />
+          </Suspense>
           {children}
           <DeferredAssistant />
         </MotionProvider>

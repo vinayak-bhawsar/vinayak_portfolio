@@ -27,7 +27,7 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   const cardWidthClass = fullWidthOnMobile
     ? "w-full"
-    : "w-[82vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink";
+    : "w-[68vw] max-w-[265px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink";
 
   const content = (
     <>
@@ -68,7 +68,7 @@ export default function ProjectCard({
     <m.article
       initial={fullWidthOnMobile ? { opacity: 0, y: 16 } : { opacity: 0 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: fullWidthOnMobile ? 0.08 : "some" }}
       transition={{
         duration: 0.45,
         delay: orderIndex * 0.08,
