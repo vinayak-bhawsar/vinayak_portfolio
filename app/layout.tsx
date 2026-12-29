@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const prePaintIntroCheck = `(function(){try{if(window.__vinayakIntroPlayed){document.documentElement.dataset.introSkip="1";}}catch(e){}})();`;
+  const prePaintIntroCheck = `(function(){try{if(window.__vinayakIntroPlayed||sessionStorage.getItem("vinayakIntroPlayed")==="1"){document.documentElement.dataset.introSkip="1";}}catch(e){}})();`;
 
   return (
     <html
