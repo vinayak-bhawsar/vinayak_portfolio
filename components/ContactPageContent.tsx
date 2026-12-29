@@ -147,40 +147,9 @@ export default function ContactPageContent() {
 
   return (
     <section
-      aria-labelledby="contact-page-heading"
-      className="w-full bg-[#FAF8F5] pt-24 sm:pt-28 pb-16 sm:pb-24 px-5 sm:px-8 lg:px-12"
+      className="w-full bg-[#FAF8F5] pt-14 sm:pt-16 pb-16 sm:pb-24 px-5 sm:px-8 lg:px-12"
     >
       <div className="max-w-[1160px] mx-auto">
-        {/* Editorial Heading Matching Reference /contact */}
-        <m.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-9 sm:mb-11"
-        >
-          <div className="flex items-center gap-3 mb-4">
-            <span className="w-6 h-px bg-[#D5D0C5]" aria-hidden="true" />
-            <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#8E8980]">
-              Get In Touch
-            </span>
-          </div>
-
-          <h1
-            id="contact-page-heading"
-            className="text-[34px] sm:text-[42px] lg:text-[48px] font-medium tracking-[-0.02em] leading-[1.08] text-[#141414]"
-          >
-            Let&apos;s Work{" "}
-            <span className="font-serif italic font-normal text-[#9C0D0C]">
-              Together
-            </span>
-          </h1>
-
-          <p className="mt-3 text-[14px] sm:text-[15px] font-normal text-[#6D6A65] max-w-xl leading-[1.6]">
-            Book a quick call slot or reach out directly via email, LinkedIn, or
-            GitHub.
-          </p>
-        </m.div>
-
         {/* Main 2-Column Contact Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-[310px_1fr] xl:grid-cols-[330px_1fr] gap-6 lg:gap-8 items-start">
           {/* Left Column: Profile Card + Direct Contact Links */}

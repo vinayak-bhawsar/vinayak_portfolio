@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import ProjectsCatalog from "@/components/ProjectsCatalog";
 import ContactNote from "@/components/ContactNote";
 import Footer from "@/components/Footer";
+import SubpageHero from "@/components/SubpageHero";
 
 export const metadata: Metadata = {
   title: "All Projects | Vinayak Bhawsar",
@@ -15,6 +16,7 @@ export default function ProjectsPage() {
     <div className="min-h-screen flex flex-col bg-[#FAF8F5]">
       <Header showBanner={false} />
       <main className="flex-1">
+        <SubpageHero eyebrow="Selected Work" title="Selected Projects that" emphasis="Ship What’s Possible." />
         <ProjectsCatalog />
         <ContactNote />
       </main>

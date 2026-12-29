@@ -21,40 +21,9 @@ export default function LearningsCatalog() {
 
   return (
     <section
-      aria-labelledby="engineering-learnings-heading"
-      className="w-full bg-[#FAF8F5] pt-22 sm:pt-24 pb-14 sm:pb-20 px-5 sm:px-8 lg:px-12"
+      className="w-full bg-[#FAF8F5] pt-14 sm:pt-16 pb-14 sm:pb-20 px-5 sm:px-8 lg:px-12"
     >
       <div className="max-w-[1180px] mx-auto">
-        {/* Top Editorial Heading (Matches Reference /learnings) */}
-        <m.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-7 sm:mb-9"
-        >
-          <div className="flex items-center gap-3 mb-3.5 sm:mb-4">
-            <span className="w-5 h-px bg-[#D5D0C5]" aria-hidden="true" />
-            <span className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#8E8980]">
-              Writing
-            </span>
-          </div>
-
-          <h1
-            id="engineering-learnings-heading"
-            className="text-[30px] sm:text-[38px] lg:text-[42px] font-medium tracking-[-0.02em] leading-[1.08] text-[#141414]"
-          >
-            Engineering{" "}
-            <span className="font-serif italic font-normal text-[#9C0D0C]">
-              Learnings
-            </span>
-          </h1>
-
-          <p className="mt-2.5 text-[13.5px] sm:text-[14px] font-normal text-[#6D6A65] max-w-lg leading-[1.6]">
-            Notes and practical engineering guides on full-stack systems, AI &amp;
-            RAG architectures, computer vision, and defensive security.
-          </p>
-        </m.div>
-
         {/* Category Filter Pills */}
         <div
           role="tablist"
