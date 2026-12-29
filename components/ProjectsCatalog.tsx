@@ -9,39 +9,10 @@ import { ADDITIONAL_BUILDS, SHOWCASE_PROJECTS } from "./projectsData";
 export default function ProjectsCatalog() {
   return (
     <section
-      aria-labelledby="all-projects-heading"
-      className="w-full bg-[#FAF8F5] pt-24 sm:pt-28 pb-16 sm:pb-24 px-5 sm:px-8 lg:px-12"
+      aria-label="All projects"
+      className="w-full bg-[#FAF8F5] pt-14 sm:pt-16 pb-16 sm:pb-24 px-5 sm:px-8 lg:px-12"
     >
       <div className="max-w-[1380px] mx-auto">
-        {/* Top Editorial Header (Matches Reference /projects) */}
-        <m.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-10 sm:mb-12"
-        >
-          <div className="flex items-center gap-3 mb-4 sm:mb-5">
-            <span className="w-6 h-px bg-[#D5D0C5]" aria-hidden="true" />
-            <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#8E8980]">
-              Portfolio
-            </span>
-          </div>
-
-          <h1
-            id="all-projects-heading"
-            className="text-[36px] sm:text-[44px] lg:text-[50px] font-medium tracking-[-0.02em] leading-[1.08] text-[#141414]"
-          >
-            All{" "}
-            <span className="font-serif italic font-normal text-[#9C0D0C]">
-              Projects
-            </span>
-          </h1>
-
-          <p className="mt-3 text-[11px] sm:text-[11.5px] font-normal tracking-[0.18em] uppercase text-[#9A958C]">
-            10 Projects · 3 Live Sites
-          </p>
-        </m.div>
-
         {/* Visual Showcase Projects Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 sm:gap-y-12">
           {SHOWCASE_PROJECTS.map((project, idx) => (
