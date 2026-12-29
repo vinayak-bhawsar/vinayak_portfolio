@@ -21,12 +21,35 @@ export default function IntroAnimation() {
   const [exiting, setExiting] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const completedRef = useRef(false);
+  const startedRef = useRef(false);
 
   useEffect(() => {
-    if (window.__vinayakIntroPlayed) {
+    let hasPlayed = Boolean(window.__vinayakIntroPlayed);
+    try {
+      hasPlayed =
+        hasPlayed || sessionStorage.getItem("vinayakIntroPlayed") === "1";
+    } catch {
+      // Keep the in-memory guard when session storage is unavailable.
+    }
+
+    // React Strict Mode replays effects on the same mounted component in development.
+    // Let that replay continue the first animation instead of treating it as navigation.
+    if (hasPlayed && !startedRef.current) {
+      window.__vinayakIntroPlayed = true;
       document.documentElement.dataset.introSkip = "1";
       const unmountTimer = window.setTimeout(() => setVisible(false), 0);
       return () => window.clearTimeout(unmountTimer);
+    }
+
+    startedRef.current = true;
+    if (!hasPlayed) {
+      // Persist immediately so a route remount or document navigation cannot replay it.
+      window.__vinayakIntroPlayed = true;
+      try {
+        sessionStorage.setItem("vinayakIntroPlayed", "1");
+      } catch {
+        // The in-memory guard still covers client-side route changes.
+      }
     }
 
     let prefersReduced = false;
@@ -70,6 +93,11 @@ export default function IntroAnimation() {
         if (exiting && !completedRef.current) {
           completedRef.current = true;
           window.__vinayakIntroPlayed = true;
+          try {
+            sessionStorage.setItem("vinayakIntroPlayed", "1");
+          } catch {
+            // The in-memory guard still covers client-side route changes.
+          }
           document.documentElement.dataset.introSkip = "1";
           setVisible(false);
         }
